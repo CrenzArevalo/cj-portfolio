@@ -1,0 +1,70 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: 8 13 24; --surface: 17 24 39; --primary: 37 99 235; --accent: 6 182 212;
+  --ink: 248 250 252; --muted: 148 163 184; --line: 30 41 59; --neon: 59 156 255;
+  --bar: 59 156 255; --chip: 255 255 255;
+  --sh-glow: 0 0 40px -8px rgba(37,99,235,.55);
+  --sh-neon: 0 0 28px -8px rgba(59,156,255,.6);
+  --sh-neon-lg: 0 0 56px -6px rgba(59,156,255,.85);
+  --canary: 255 214 10; --gold: 224 161 0;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: 244 247 252; --surface: 255 255 255; --primary: 29 78 216; --accent: 14 116 144;
+  --ink: 11 18 32; --muted: 71 85 105; --line: 203 213 225; --neon: 29 78 216;
+  --bar: 255 204 0; --chip: 255 214 10;
+  /* depth from navy-tinted drop shadows instead of glow */
+  --sh-glow: 0 12px 30px -10px rgba(224,161,0,.55), 0 2px 6px rgba(160,110,0,.18);
+  --sh-neon: 0 10px 24px -8px rgba(224,161,0,.55), 0 2px 6px rgba(160,110,0,.2);
+  --sh-neon-lg: 0 18px 38px -10px rgba(224,161,0,.7), 0 4px 10px rgba(160,110,0,.25);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: rgb(var(--bg)); }
+body { @apply bg-bg font-sans text-ink antialiased; overflow-x: clip; }
+h1,h2,h3 { @apply font-display; }
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
+@layer components {
+  .glass { @apply border border-line bg-surface/60 backdrop-blur-md; }
+  .card { @apply rounded-2xl border border-line bg-surface/70 transition duration-300 hover:border-primary/60 hover:shadow-glow; }
+  .section { @apply mx-auto w-full max-w-6xl px-5 py-24 sm:px-8; }
+  .tag { @apply rounded-full border border-line bg-bg/60 px-3 py-1 text-xs text-muted; }
+}
+.page-enter { animation: slideIn .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes slideIn { from { opacity:0; transform: translateX(28px); } to { opacity:1; transform:none; } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.float { animation: float 5s ease-in-out infinite; }
+.scene3d { perspective: 800px; }
+.tilt { transform-style: preserve-3d; transform: rotateX(55deg) rotateZ(-35deg); transition: transform .6s ease; }
+.group:hover .tilt { transform: rotateX(48deg) rotateZ(-20deg) scale(1.06); }
+.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display:none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+.progress-glow { box-shadow: 0 0 10px 2px rgba(59,156,255,.8); }
+:root[data-theme='light'] .progress-glow { box-shadow: 0 1px 0 rgba(11,18,32,.55); }
+/* white logos (Next.js, Express, JSON, Three.js) turn black on light backgrounds */
+:root[data-theme='light'] img[src$='/ffffff'] { filter: invert(1); }
+/* contact shadows under the 3D visuals */
+:root[data-theme='light'] .tilt { filter: drop-shadow(0 14px 12px rgba(30,58,138,.35)); }
+:root[data-theme='light'] .light-depth { filter: drop-shadow(0 16px 14px rgba(150,105,0,.35)); }
+
+/* nav pill */
+.nav-active { background-color: rgb(var(--primary) / .2); box-shadow: 0 0 0 1px rgb(var(--primary) / .6); }
+:root[data-theme='light'] .nav-active { background-color: rgb(var(--canary)); box-shadow: 0 0 0 1px rgb(var(--gold)); }
+:root[data-theme='light'] .nav-link:hover { background-color: rgb(var(--canary) / .5); }
+
+/* hover borders and cards turn gold */
+:root[data-theme='light'] .hover\:border-neon:hover,
+:root[data-theme='light'] .focus\:border-neon:focus { border-color: rgb(var(--gold)); }
+:root[data-theme='light'] .card:hover { border-color: rgb(var(--gold)); }
+
+/* buttons: canary, black text, gold on hover */
+:root[data-theme='light'] .light-btn { background-color: rgb(var(--canary)); color: rgb(var(--ink)); border-color: rgb(var(--gold) / .6); }
+:root[data-theme='light'] .light-btn:hover { background-color: rgb(var(--gold)); color: rgb(var(--ink)); border-color: rgb(var(--gold)); box-shadow: var(--sh-neon-lg); }
+:root[data-theme='light'] .light-btn:disabled:hover { background-color: rgb(var(--canary)); box-shadow: none; }
+
+.hero-caption { color: #3B9CFF; text-shadow: 0 0 10px rgba(59, 156, 255, 0.75); }
