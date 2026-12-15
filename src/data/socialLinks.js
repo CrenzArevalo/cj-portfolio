@@ -1,18 +1,17 @@
 // Replace placeholders with real details. Links with an empty url are hidden automatically.
-export const email = 'arevalocrenzjoshua@gmail.com';
+export const email = 'crenzarevaloforworkemail@gmail.com';
 export const socialLinks = [
   { id: 'github', label: 'GitHub', url: 'https://github.com/CrenzArevalo' },
-  { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/crenz-arevalo-37b630266/' },
+  { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/crenz-arevalo' },
   { id: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/crenzjoshuaarevalo' },
 ];
-export const location = ''; // e.g. 'Philippines · Remote-friendly worldwide'. Hidden when empty.
+export const location = ''; 
 
-// Call-booking settings. Edit these to match when you are actually available.
 export const booking = {
-  days: [1, 2, 3, 4, 5, 6], // 0 = Sunday ... 6 = Saturday
+  days: [1, 2, 3, 4, 5, 6], 
   times: ['10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'],
   timezoneLabel: 'Philippine time',
-  monthsAhead: 2, // how far ahead visitors can book
+  monthsAhead: 2, 
 };
 
 export const inquiry = {
